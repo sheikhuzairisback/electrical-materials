@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bright Gulf | Engineering</title>
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+    font-family:Arial,sans-serif;
+    background:
+    radial-gradient(circle at 10% 15%,rgba(0,150,255,.18),transparent 35%),
+    radial-gradient(circle at 90% 80%,rgba(0,80,255,.18),transparent 35%),
+    linear-gradient(135deg,#020617,#071b3a,#030712);
+    background-attachment:fixed;
+    color:#e2e8f0;
+    line-height:1.8;
+}
+
+header {
+    text-align:center;
+    padding:55px 20px;
+    background:rgba(2,6,23,.85);
+    border-bottom:1px solid #164e9b;
+}
+
+header h1 {
+    color:#38bdf8;
+    font-size:42px;
+    text-shadow:0 0 18px #0284c7;
+}
+
+header p {
+    color:#94a3b8;
+    letter-spacing:3px;
+}
+
+nav {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+    padding:18px;
+    background:#071426;
+}
+
+nav a {
+    color:white;
+    text-decoration:none;
+}
+
+nav a:hover { color:#38bdf8; }
+
+.hero {
+    max-width:1050px;
+    margin:auto;
+    padding:75px 25px;
+    text-align:center;
+}
+
+.hero h2 {
+    color:#38bdf8;
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+.hero p {
+    color:#cbd5e1;
+    font-size:16px;
+}
+
+section {
+    max-width:1100px;
+    margin:auto;
+    padding:55px 25px;
+}
+
+section h2 {
+    color:#38bdf8;
+    text-align:center;
+    margin-bottom:22px;
+}
+
+.stats {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-top:35px;
+}
+
+.stats div {
+    background:#0b1f3a;
+    border:1px solid #164e9b;
+    border-radius:12px;
+    padding:20px;
+    min-width:160px;
+}
+
+.stats h3 {
+    color:#38bdf8;
+    font-size:27px;
+}
+
+.subtitle {
+    text-align:center;
+    color:#94a3b8;
+    margin-bottom:30px;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:22px;
+}
+
+.topic-card {
+    display:block;
+    text-decoration:none;
+    color:white;
+    background:rgba(8,25,50,.9);
+    border:1px solid #164e9b;
+    border-radius:14px;
+    padding:25px;
+    transition:.3s;
+}
+
+.topic-card:hover {
+    transform:translateY(-6px);
+    border-color:#38bdf8;
+    box-shadow:0 0 20px #075bb5;
+}
+
+.topic-card span { font-size:35px; }
+
+.topic-card h3 {
+    color:#38bdf8;
+    margin:12px 0;
+}
+
+.topic-card p {
+    color:#cbd5e1;
+    margin-bottom:12px;
+}
+
+.topic-card b { color:#60cfff; }
+
+.page {
+    display:none;
+    max-width:1000px;
+    margin:auto;
+    padding:40px 25px 65px;
+    animation:appear .4s ease;
+}
+
+.page.active { display:block; }
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(12px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+.page h2 {
+    color:#38bdf8;
+    margin:30px 0 12px;
+}
+
+.page h1 {
+    color:#38bdf8;
+    font-size:32px;
+    margin-bottom:15px;
+}
+
+.page p,.page li { color:#cbd5e1; }
+
+.page ul {
+    padding-left:25px;
+    margin:15px 0;
+}
+
+.page li { margin-bottom:8px; }
+
+.page img {
+    width:100%;
+    max-width:700px;
+    max-height:350px;
+    object-fit:cover;
+    display:block;
+    margin:25px auto;
+    border-radius:12px;
+    border:1px solid #164e9b;
+}
+
+.formula {
+    background:#0b1f3a;
+    border-left:3px solid #38bdf8;
+    padding:20px;
+    margin:20px 0;
+    border-radius:8px;
+    color:#60cfff;
+}
+
+.home-button {
+    display:inline-block;
+    margin:15px 0;
+    padding:10px 22px;
+    background:#075bb5;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    cursor:pointer;
+    border:none;
+}
+
+.home-button:hover { background:#0284c7; }
+
+footer {
+    text-align:center;
+    padding:35px;
+    background:#020617;
+    border-top:1px solid #164e9b;
+    color:#94a3b8;
+}
+
+footer h3 { color:#38bdf8; }
+
+/* WRENCH */
+
+.wrench-button {
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    border:2px solid #38bdf8;
+    background:#082c52;
+    color:white;
+    font-size:30px;
+    cursor:pointer;
+    z-index:1000;
+    box-shadow:0 0 20px #0284c7;
+    transition:.3s;
+}
+
+.wrench-button:hover {
+    transform:rotate(45deg) scale(1.12);
+    box-shadow:0 0 30px #38bdf8;
+}
+
+/* GAME */
+
+.game-overlay {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.88);
+    z-index:2000;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+}
+
+.game-overlay.show { display:flex; }
+
+.game-box {
+    width:100%;
+    max-width:500px;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:35px 25px;
+    text-align:center;
+    background:linear-gradient(145deg,#071b3a,#020617);
+    border:1px solid #38bdf8;
+    border-radius:20px;
+    box-shadow:0 0 35px #0284c7;
+    position:relative;
+    animation:appear .4s ease;
+}
+
+.game-close {
+    position:absolute;
+    top:10px;
+    right:15px;
+    background:transparent;
+    border:none;
+    color:white;
+    font-size:23px;
+    cursor:pointer;
+}
+
+.game-icon { font-size:40px; }
+
+.game-box h2 {
+    color:#38bdf8;
+    margin:12px 0;
+}
+
+.game-box p { color:#cbd5e1; }
+
+.score {
+    background:#0b315b;
+    padding:12px;
+    margin:20px 0;
+    border-radius:10px;
+    color:#38bdf8;
+    font-weight:bold;
+}
+
+.game-box h3 {
+    color:white;
+    margin:20px 0;
+}
+
+.answer-buttons {
+    display:grid;
+    gap:12px;
+}
+
+.answer-buttons button,#nextButton {
+    padding:13px;
+    background:#0b315b;
+    color:white;
+    border:1px solid #168bff;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.answer-buttons button:hover,#nextButton:hover {
+    background:#075bb5;
+    box-shadow:0 0 12px #0284c7;
+}
+
+#feedback {
+    margin:18px 0;
+    color:#38bdf8;
+    font-weight:bold;
+}
+
+#nextButton { display:none; margin:15px auto 0; }
+
+@media(max-width:600px) {
+    header h1 { font-size:30px; }
+    .hero h2 { font-size:25px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚡ Bright Gulf</h1>
+    <p>SCIENCE • ENGINEERING • TECHNOLOGY</p>
+</header>
+
+<nav>
+    <a href="#" onclick="showHome();return false;">Home</a>
+    <a href="#introduction" onclick="showHome();">Introduction</a>
+    <a href="#topics" onclick="showHome();">Explore Topics</a>
+</nav>
+
+<!-- HOME PAGE -->
+
+<main id="homePage">
+
+<div class="hero">
+    <h2>ELECTRICAL SCIENCE & MATERIAL ENGINEERING</h2>
+
+    <p>
+    Electrical science and material engineering explore the
+    relationship between the electrical behaviour, internal
+    structure and physical properties of materials.
+
+    This field focuses on understanding how different substances
+    interact with electric fields, transport electrical charges
+    and store electrical energy.
+
+    The selection of suitable electrical materials is essential
+    for designing efficient, reliable and safe electrical and
+    electronic systems. From highly conductive metals used in
+    power transmission to advanced semiconductor materials
+    used in microprocessors, every material performs a specific
+    function based on its unique characteristics.
+
+    Material engineering also involves the development and
+    improvement of materials for modern applications such as
+    renewable energy, electric vehicles, telecommunications,
+    medical equipment and advanced computing technologies.
+
+    Through the study of conductivity, resistivity, dielectric
+    behaviour and superconductivity, scientists and engineers
+    continue to develop innovative materials that contribute
+    to technological advancement.
+    </p>
+
+    <div class="stats">
+        <div><h3>08</h3><p>Technical Topics</p></div>
+        <div><h3>04</h3><p>Major Material Classes</p></div>
+        <div><h3>∞</h3><p>Technological Possibilities</p></div>
+    </div>
+</div>
+
+<section id="introduction">
+    <h2>INTRODUCTION TO ELECTRIC MATERIALS</h2>
+
+    <p>
+    Electric materials are substances selected and engineered
+    for their electrical properties. Their behaviour depends
+    on atomic structure, electronic configuration, temperature
+    and external electric fields.
+
+    They are classified into conductors, insulators,
+    semiconductors and dielectric materials. Superconductors
+    represent another important class with distinctive
+    electrical properties.
+
+    Understanding these materials is fundamental to the
+    development of modern electrical infrastructure,
+    electronics, communication systems and energy technologies.
+    </p>
+</section>
+
+<section id="topics">
+    <h2>EXPLORE TECHNICAL TOPICS</h2>
+    <p class="subtitle">
+    Select a topic to open its dedicated page.
+    </p>
+
+    <div class="grid">
+
+        <a class="topic-card" href="#" onclick="openPage('conductors');return false;">
+            <span>⚡</span>
+            <h3>Electrical Conductors</h3>
+            <p>Charge transport, conductivity and metallic materials.</p>
+            <b>Explore Topic →</b>
+        </a>
+
+        <a class="topic-card" href="#" onclick="openPage('insulators');return false;">
+            <span>🔒</span>
+            <h3>Electrical Insulators</h3>
+            <p>Resistivity, dielectric strength and insulation systems.</p>
+            <b>Explore Topic →</b>
+        </a>
+
+        <a class="topic-card" href="#" onclick="openPage('semiconductors');return false;">
+            <span>💻</span>
+            <h3>Semiconductors</h3>
+            <p>Band theory, doping and electronic devices.</p>
+            <b>Explore Topic →</b>
+        </a>
+
+        <a class="topic-card" href="#" onclick="openPage('dielectric');return false;">
+            <span>🔋</span>
+            <h3>Dielectric Materials</h3>
+            <p>Polarization, permittivity and energy storage.</p>
+            <b>Explore Topic →</b>
+        </a>
+
+        <a class="topic-card" href="#" onclick="openPage('superconductors');return false;">
+            <span>❄️</span>
+            <h3>Superconductors</h3>
+            <p>Zero resistance and the Meissner effect.</p>
+            <b>Explore Topic →</b>
+        </a>
+
+        <a class="topic-card" href="#" onclick="openPage('properties');return false;">
+            <span>🔬</span>
+            <h3>Electrical Properties</h3>
+            <p>Conductivity, resistivity and dielectric behaviour.</p>
+            <b>Explore Topic →</b>
+        </a>
+
+        <a class="topic-card" href="#" onclick="openPage('applications');return false;">
+            <span>⚙️</span>
+            <h3>Industrial Applications</h3>
+            <p>Power systems, electronics and energy technology.</p>
+            <b>Explore Topic →</b>
+        </a>
+
+        <a class="topic-card" href="#" onclick="openPage('future');return false;">
+            <span>🚀</span>
+            <h3>Future Technologies</h3>
+            <p>Advanced materials and emerging innovations.</p>
+            <b>Explore Topic →</b>
+        </a>
+
+    </div>
+</section>
+</main>
+
+<!-- CONDUCTORS -->
+
+<div class="page" id="conductors">
+    <button class="home-button" onclick="showHome()">← Home</button>
+    <h1>⚡ ELECTRICAL CONDUCTORS</h1>
+
+    <h2>Introduction</h2>
+    <p>Electrical conductors are materials that allow electric charges to move through them with relatively low resistance. In metals, mobile electrons are responsible for electrical conduction.</p>
+
+    <h2>Principle of Electrical Conduction</h2>
+    <p>When an electric field is applied across a conductor, mobile charge carriers experience a force and acquire a net drift velocity. Their collective movement produces electric current.</p>
+
+    <div class="formula">J = σE<br>J = Current density<br>σ = Electrical conductivity<br>E = Electric field strength</div>
+
+    <h2>Characteristics</h2>
+    <ul>
+        <li>High electrical conductivity.</li>
+        <li>Low electrical resistivity.</li>
+        <li>Availability of mobile charge carriers.</li>
+        <li>Electrical resistance generally increases with temperature in metals.</li>
+    </ul>
+
+    <h2>Examples of Conductors</h2>
+    <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1000&q=85" alt="Electrical wires">
+
+    <h3>Copper (Cu)</h3>
+    <p>Copper has excellent electrical conductivity, ductility and corrosion resistance. It is extensively used in wiring, transformer windings and electronic circuits.</p>
+
+    <h3>Aluminium (Al)</h3>
+    <p>Aluminium combines good conductivity with low density and relatively low cost. It is widely used in overhead transmission lines.</p>
+
+    <h3>Silver (Ag)</h3>
+    <p>Silver has the highest electrical conductivity among pure metals, although its high cost limits widespread use.</p>
+
+    <h2>Applications</h2>
+    <ul>
+        <li>Power transmission and distribution.</li>
+        <li>Electrical motors and generators.</li>
+        <li>Transformer windings.</li>
+        <li>Communication cables.</li>
+        <li>Electronic circuits.</li>
+    </ul>
+
+    <h2>Conclusion</h2>
+    <p>Conductors are fundamental to electrical engineering because they enable efficient transport of electrical charge and energy.</p>
+</div>
+
+<!-- INSULATORS -->
+
+<div class="page" id="insulators">
+    <button class="home-button" onclick="showHome()">← Home</button>
+    <h1>🔒 ELECTRICAL INSULATORS</h1>
+
+    <h2>Introduction</h2>
+    <p>Electrical insulators are materials that strongly resist the flow of electric current. Their high resistivity makes them essential for electrical isolation and safety.</p>
+
+    <h2>Working Principle</h2>
+    <p>Electrons in insulating materials are generally tightly bound to their atoms. Therefore, very few charge carriers are available for electrical conduction under ordinary conditions.</p>
+
+    <h2>Characteristics</h2>
+    <ul>
+        <li>High electrical resistivity.</li>
+        <li>Low electrical conductivity.</li>
+        <li>High dielectric strength in suitable materials.</li>
+        <li>Resistance to unwanted current flow.</li>
+    </ul>
+
+    <h2>Examples</h2>
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1000&q=85" alt="Insulation">
+
+    <h3>Rubber</h3>
+    <p>Rubber is widely used for cable coverings and electrical protective equipment.</p>
+
+    <h3>Glass</h3>
+    <p>Glass is used in electrical insulation and specialized high-voltage equipment.</p>
+
+    <h3>Ceramics</h3>
+    <p>Ceramic materials offer good thermal stability and insulation properties, making them useful in power transmission systems.</p>
+
+    <h3>Applications</h3>
+    <ul>
+        <li>Electrical cable insulation.</li>
+        <li>High-voltage transmission equipment.</li>
+        <li>Switchgear and circuit protection.</li>
+        <li>Electronic circuit insulation.</li>
+    </ul>
+</div>
+
+<!-- SEMICONDUCTORS -->
+
+<div class="page" id="semiconductors">
+    <button class="home-button" onclick="showHome()">← Home</button>
+    <h1>💻 SEMICONDUCTOR MATERIALS</h1>
+
+    <h2>Introduction</h2>
+    <p>Semiconductors have electrical conductivity between conductors and insulators. Their conductivity can be controlled through temperature, illumination and doping.</p>
+
+    <h2>Energy Band Theory</h2>
+    <p>Semiconductor behaviour is explained through the valence band, conduction band and energy band gap. Electrons can gain sufficient energy to move into the conduction band, leaving behind holes in the valence band.</p>
+
+    <h2>Types of Semiconductors</h2>
+
+    <h3>Intrinsic Semiconductors</h3>
+    <p>These are pure semiconductor materials without intentionally added impurities. Silicon and germanium are common examples.</p>
+
+    <h3>Extrinsic Semiconductors</h3>
+    <p>These are formed by introducing controlled impurities through doping to improve electrical conductivity.</p>
+
+    <h3>N-Type Semiconductors</h3>
+    <p>They are produced using donor impurities and have electrons as their majority charge carriers.</p>
+
+    <h3>P-Type Semiconductors</h3>
+    <p>They are produced using acceptor impurities and have holes as their majority charge carriers.</p>
+
+    <h2>Examples</h2>
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="Electronic circuit">
+
+    <ul>
+        <li>Silicon.</li>
+        <li>Germanium.</li>
+        <li>Gallium arsenide.</li>
+        <li>Silicon carbide.</li>
+    </ul>
+
+    <h2>Applications</h2>
+    <ul>
+        <li>Microprocessors and integrated circuits.</li>
+        <li>Transistors and diodes.</li>
+        <li>Solar cells.</li>
+        <li>LEDs and communication devices.</li>
+    </ul>
+</div>
+
+<!-- DIELECTRICS -->
+
+<div class="page" id="dielectric">
+    <button class="home-button" onclick="showHome()">← Home</button>
+    <h1>🔋 DIELECTRIC MATERIALS</h1>
+
+    <h2>Introduction</h2>
+    <p>Dielectric materials are electrical insulators that become polarized when exposed to an external electric field. They are important in capacitors and electrical energy storage.</p>
+
+    <h2>Polarization</h2>
+    <p>Polarization involves the displacement or alignment of electric charges within a material in response to an applied electric field.</p>
+
+    <h2>Important Properties</h2>
+    <ul>
+        <li>Relative permittivity.</li>
+        <li>Dielectric strength.</li>
+        <li>Dielectric loss.</li>
+        <li>Electrical insulation capability.</li>
+    </ul>
+
+    <div class="formula">C = εA / d<br>C = Capacitance<br>ε = Permittivity<br>A = Plate area<br>d = Plate separation</div>
+
+    <h2>Examples</h2>
+    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85" alt="Electrical equipment">
+
+    <ul>
+        <li>Ceramic materials.</li>
+        <li>Glass.</li>
+        <li>Polymer films.</li>
+        <li>Mica.</li>
+    </ul>
+
+    <h2>Applications</h2>
+    <ul>
+        <li>Capacitors.</li>
+        <li>Electrical insulation.</li>
+        <li>Energy storage systems.</li>
+        <li>High-frequency electronic circuits.</li>
+    </ul>
+</div>
+
+<!-- SUPERCONDUCTORS -->
+
+<div class="page" id="superconductors">
+    <button class="home-button" onclick="showHome()">← Home</button>
+    <h1>❄️ SUPERCONDUCTORS</h1>
+
+    <h2>Introduction</h2>
+    <p>Superconductors are materials that exhibit zero electrical resistance below a characteristic critical temperature under suitable magnetic-field and current conditions.</p>
+
+    <h2>Critical Temperature</h2>
+    <p>The critical temperature is the temperature below which a material enters its superconducting state.</p>
+
+    <h2>Meissner Effect</h2>
+    <p>The Meissner effect is the expulsion of magnetic fields from the interior of a superconducting material when it enters the superconducting state, under appropriate conditions.</p>
+
+    <h2>Types of Superconductors</h2>
+    <h3>Type I</h3>
+    <p>These generally exhibit complete magnetic-field expulsion below a critical magnetic field.</p>
+
+    <h3>Type II</h3>
+    <p>These can allow magnetic flux to penetrate in quantized vortices within a mixed state between two critical magnetic fields.</p>
+
+    <h2>Examples</h2>
+    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=85" alt="Scientific research">
+
+    <ul>
+        <li>Niobium-titanium.</li>
+        <li>Niobium-tin.</li>
+        <li>YBCO ceramic superconductors.</li>
+    </ul>
+
+    <h2>Applications</h2>
+    <ul>
+        <li>MRI machines.</li>
+        <li>Particle accelerators.</li>
+        <li>Advanced magnetic systems.</li>
+        <li>Specialized power technologies.</li>
+    </ul>
+</div>
+
+<!-- PROPERTIES -->
+
+<div class="page" id="properties">
+    <button class="home-button" onclick="showHome()">← Home</button>
+    <h1>🔬 ELECTRICAL PROPERTIES</h1>
+
+    <h2>Introduction</h2>
+    <p>Electrical properties describe how materials respond to electric fields and current. They determine the suitability of materials for different engineering applications.</p>
+
+    <h2>Electrical Conductivity</h2>
+    <p>Conductivity measures how easily a material allows electric current to flow. Its symbol is σ.</p>
+
+    <h2>Electrical Resistivity</h2>
+    <p>Resistivity measures the opposition offered by a material to electrical current. Its symbol is ρ.</p>
+
+    <div class="formula">σ = 1 / ρ<br>Conductivity = Reciprocal of resistivity</div>
+
+    <h2>Dielectric Strength</h2>
+    <p>Dielectric strength is the maximum electric field an insulating material can withstand before electrical breakdown occurs.</p>
+
+    <h2>Permittivity</h2>
+    <p>Permittivity describes how a material responds to an electric field and supports the formation of electric displacement.</p>
+
+    <h2>Temperature Dependence</h2>
+    <p>Electrical resistance generally increases with temperature in metallic conductors. Semiconductor conductivity often increases with temperature.</p>
+
+    <h2>Applications</h2>
+    <p>These properties help engineers select materials for wires, insulation, capacitors, electronic circuits and power systems.</p>
+</div>
+
+<!-- APPLICATIONS -->
+
+<div class="page" id="applications">
+    <button class="home-button" onclick="showHome()">← Home</button>
+    <h1>⚙️ INDUSTRIAL APPLICATIONS</h1>
+
+    <h2>Power Transmission</h2>
+    <p>Conductors such as copper and aluminium transport electrical energy through power distribution networks.</p>
+
+    <h2>Electronic Devices</h2>
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85" alt="Electronic circuits">
+    <p>Semiconductor materials form the basis of processors, memory devices, sensors and integrated circuits.</p>
+
+    <h2>Energy Storage</h2>
+    <p>Dielectric materials are used in capacitors for storing electrical energy and filtering signals.</p>
+
+    <h2>Electrical Safety</h2>
+    <p>Insulating materials prevent unwanted current flow and provide protection in electrical equipment.</p>
+
+    <h2>Medical Technology</h2>
+    <p>Superconducting magnets are used in MRI systems and advanced scientific medical equipment.</p>
+
+    <h2>Renewable Energy</h2>
+    <p>Semiconductor materials are important components of photovoltaic solar cells, while conductive materials support energy transmission.</p>
+</div>
+
+<!-- FUTURE -->
+
+<div class="page" id="future">
+    <button class="home-button" onclick="showHome()">← Home</button>
+    <h1>🚀 FUTURE TECHNOLOGIES</h1>
+
+    <h2>Wide-Bandgap Semiconductors</h2>
+    <p>Silicon carbide and gallium nitride enable efficient high-power and high-frequency electronic systems.</p>
+
+    <h2>Flexible Electronics</h2>
+    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85" alt="Technology">
+    <p>Flexible conductive materials and semiconductor films are supporting the development of lightweight wearable electronics.</p>
+
+    <h2>Advanced Energy Materials</h2>
+    <p>Research into new conductive, dielectric and functional materials supports next-generation energy storage and conversion technologies.</p>
+
+    <h2>Smart Materials</h2>
+    <p>Smart materials respond to electrical, thermal or mechanical conditions and are being explored for advanced sensors and electronic systems.</p>
+
+    <h2>Advanced Superconductors</h2>
+    <p>Research aims to develop superconducting materials with improved operating conditions for energy, transportation and medical technologies.</p>
+</div>
+
+<footer>
+    <h3>⚡ ELECTRIC MATERIALS</h3>
+    <p>Electrical Science & Material Engineering</p>
+    <p>Educational Engineering Project</p>
+</footer>
+
+<!-- WRENCH GAME BUTTON -->
+
+<button class="wrench-button" onclick="openGame()" title="Engineering Toolbox">
+    🔧
+</button>
+
+<!-- GAME WINDOW -->
+
+<div class="game-overlay" id="gameOverlay">
+    <div class="game-box">
+
+        <button class="game-close" onclick="closeGame()">✕</button>
+
+        <div class="game-icon">⚡ 🔧 ⚡</div>
+
+        <h2>CIRCUIT CHALLENGE</h2>
+
+        <p>Test your electrical engineering knowledge!</p>
+
+        <div class="score">
+            SCORE: <span id="score">0</span> / 60
+        </div>
+
+        <h3 id="question">Ready to begin?</h3>
+
+        <div class="answer-buttons" id="answers">
+            <button onclick="startGame()">START CHALLENGE</button>
+        </div>
+
+        <p id="feedback"></p>
+
+        <button id="nextButton" onclick="nextQuestion()">
+            NEXT QUESTION →
+        </button>
+
+    </div>
+</div>
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function openPage(id) {
+    document.getElementById("homePage").style.display="none";
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showHome() {
+    document.getElementById("homePage").style.display="block";
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* GAME QUESTIONS */
+
+const questions = [
+{
+q:"Which material has the highest electrical conductivity?",
+a:["Rubber","Silver","Glass","Plastic"],
+c:"Silver"
+},
+{
+q:"Which material is widely used in semiconductor devices?",
+a:["Copper","Silicon","Wood","Rubber"],
+c:"Silicon"
+},
+{
+q:"What is the main function of an insulator?",
+a:["Increase current","Prevent unwanted current flow","Generate energy","Produce heat"],
+c:"Prevent unwanted current flow"
+},
+{
+q:"Which material is commonly used in overhead power lines?",
+a:["Glass","Aluminium","Rubber","Ceramic"],
+c:"Aluminium"
+},
+{
+q:"What is the resistance of a superconductor in its superconducting state?",
+a:["Infinite","Very high","Zero","Unchanged"],
+c:"Zero"
+},
+{
+q:"Which property describes how easily current flows?",
+a:["Density","Conductivity","Hardness","Elasticity"],
+c:"Conductivity"
+}
+];
+
+let current=0;
+let score=0;
+
+function openGame() {
+    document.getElementById("gameOverlay").classList.add("show");
+}
+
+function closeGame() {
+    document.getElementById("gameOverlay").classList.remove("show");
+}
+
+function startGame() {
+    current=0;
+    score=0;
+    document.getElementById("score").textContent=score;
+    loadQuestion();
+}
+
+function loadQuestion() {
+
+    const q=questions[current];
+
+    document.getElementById("question").textContent=q.q;
+    document.getElementById("feedback").textContent="";
+
+    const next=document.getElementById("nextButton");
+    next.style.display="none";
+
+    const area=document.getElementById("answers");
+    area.innerHTML="";
+
+    q.a.forEach(answer => {
+
+        const btn=document.createElement("button");
+        btn.textContent=answer;
+
+        btn.onclick=() => checkAnswer(answer,btn);
+
+        area.appendChild(btn);
+    });
+}
+
+function checkAnswer(answer,selected) {
+
+    const correct=questions[current].c;
+
+    document.querySelectorAll("#answers button")
+    .forEach(button => button.disabled=true);
+
+    if(answer===correct) {
+
+        score+=10;
+        document.getElementById("score").textContent=score;
+
+        document.getElementById("feedback").textContent=
+        "⚡ CORRECT! Excellent work! +10 points";
+
+        selected.style.background="#087b50";
+
+    } else {
+
+        document.getElementById("feedback").textContent=
+        "Not quite! Correct answer: "+correct;
+
+        selected.style.background="#8b2635";
+
+        document.querySelectorAll("#answers button")
+        .forEach(button => {
+            if(button.textContent===correct) {
+                button.style.background="#087b50";
+            }
+        });
+    }
+
+    const next=document.getElementById("nextButton");
+    next.style.display="block";
+
+    next.textContent=current===questions.length-1
+    ?"SEE FINAL SCORE":"NEXT QUESTION →";
+}
+
+function nextQuestion() {
+
+    current++;
+
+    if(current<questions.length) {
+        loadQuestion();
+    } else {
+
+        document.getElementById("question").textContent=
+        "🏆 CHALLENGE COMPLETED!";
+
+        document.getElementById("answers").innerHTML="";
+
+        document.getElementById("feedback").textContent=
+        "You scored "+score+" out of 60 points!";
+
+        const next=document.getElementById("nextButton");
+        next.textContent="PLAY AGAIN";
+        next.onclick=startGame;
+    }
+}
+
+/* CLOSE GAME WHEN CLICKING OUTSIDE */
+
+document.getElementById("gameOverlay").addEventListener("click",function(e) {
+    if(e.target===this) closeGame();
+});
+
+</script>
+
+</body>
+</html>
